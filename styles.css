@@ -1,0 +1,96 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+}
+
+.layout{
+    display: flex;
+    min-height: 100vh;
+}
+
+
+.barra-lateral{
+    width: 220px;
+    flex-shrink: 0;
+    background-color: #80202e;
+    color: #fff;
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.barra-lateral h2{
+    font-size: 22px;
+}
+
+.barra-lateral nav{
+    display: flex;
+    flex-direction: column;
+    gap:12px;
+    margin-top: 24px;
+}
+
+.barra-lateral a:hover{
+    background:#ffffff20;
+}
+
+.perfil p{
+    margin-bottom: 4px;
+}
+
+.perfil span{
+    font-size:14px
+}
+
+.conteudo{
+    flex: 1;
+    min-width: 0;
+    background: #f5f5f7;
+    padding: 32px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.card p {
+    margin: 12px 0 0;
+    font-size: 32px;
+}
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .barra-lateral {
+        width: 100%;
+    }
+
+    .perfil {
+        margin-top: 24px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
