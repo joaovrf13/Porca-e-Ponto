@@ -14,9 +14,9 @@ O formulário de clientes já envia os dados ao Laravel e valida o CPF. Os teste
 
 ### Instalação no Windows 
 
-Após clonar o repositório, abra o powershell na pasta do projeto e execute:
+Após clonar o repositório, abra o PowerShell na pasta do projeto e execute:
 
-``` powershell
+``` PowerShell
 composer install
 Copy-Item .env.example .env
 php artisan key:generate
@@ -26,7 +26,7 @@ php artisan key:generate
 
 Na primeira instalação, crie o arquivo do banco SQLite e rode as migrações:
 
-```powershell
+```PowerShell
 New-Item -ItemType File -Path database/database.sqlite
 php artisan migrate
 php artisan serve
@@ -36,9 +36,9 @@ Com o servidor rodando, abra `http://127.0.0.1:8000/clientes/novo` e experimente
 
 ## Como rodar os testes 
 
-Na raix do projeto, execute:
+Na raiz do projeto, execute:
 
-```powershell
+```PowerShell
 php artisan test
 ```
 
