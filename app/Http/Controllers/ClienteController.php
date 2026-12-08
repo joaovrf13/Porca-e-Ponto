@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Cliente;
+use Illuminate\Support\Facades\Validator;
 
 class ClienteController extends Controller
 {
@@ -79,12 +80,19 @@ class ClienteController extends Controller
                 ]);
             }
         }
+
         $cliente = new cliente;
         $cliente->nome = $request->nome;
         $cliente->documento = $documentoLimpo;
 
+        Validator::make(
+            ['documento' => $documentoLimpo],
+            ['documento' => ['unique:clientes,documento']],
+            ['documento.unique' => 'Este CPF já está cadastrado.']
+        )->validate();
+       
         $cliente->save();
 
-       return response()->json(['cliente_recebido' => $dados['nome'], 'tem_formato_documento' => $FormatoDocumento]);
+        return redirect('/clientes/novo');
     }
 }

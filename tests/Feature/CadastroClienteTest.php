@@ -39,4 +39,32 @@ class CadastroClienteTest extends TestCase
 
         $response->assertSessionDoesntHaveErrors('documento');
     }
+
+    public function test_rejeita_cpf_ja_cadastrado():void
+    {
+        $response = $this->post(route('clientes.store'),[
+            'nome' => 'Joao Victor',
+            'documento' =>'012.345.678-90'
+        ]);
+
+         $response = $this->post(route('clientes.store'),[
+            'nome' => 'José',
+            'documento' =>'01234567890'
+        ]);
+
+        $this->assertDatabaseCount('clientes', 1);
+
+        $dados = [
+         'nome' =>  'Joao Victor',
+           'documento' => '01234567890'
+        ];
+        
+
+        $response->assertSessionHasErrors([
+            'documento' => 'Este CPF já está cadastrado.',
+        ]);
+
+
+        $this->assertDatabaseHas('clientes',$dados);
+    }
 }
