@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Cliente;
 
 class ClienteController extends Controller
 {
@@ -77,11 +78,12 @@ class ClienteController extends Controller
                     'documento' => 'Informe um documento válido',
                 ]);
             }
-          }  
-       
+        }
+        $cliente = new cliente;
+        $cliente->nome = $request->nome;
+        $cliente->documento = $documentoLimpo;
 
-       
-
+        $cliente->save();
 
        return response()->json(['cliente_recebido' => $dados['nome'], 'tem_formato_documento' => $FormatoDocumento]);
     }
