@@ -1,17 +1,21 @@
-<h1>Novo Cliente</h1>
+@vite('resources/js/formulario.js')
 
+<h1>Novo Cliente</h1>
 
 <form method="POST" action="{{ route('clientes.store') }}">
     @csrf
-<label for="nome">Nome do Cliente:</label>
-<input type="text" id="nome" name="nome" required>
 
-<label for="documento">Documento:</label>
-<input type="text" id="documento" name="documento" required>
+    <div id="formulario-cliente">
+        <label for="nome">Nome do Cliente:</label>
+        <input type="text" id="nome" name="nome" required>
+    </div>
 
-@error('documento')
-    <p style="color: red;">{{ $message }}</p>
-@enderror
+     <label for="documento">Documento:</label>
+     <input type="text" id="documento" name="documento" required>
 
-<button type="submit">Salvar</button>
+     @error('documento')
+         <p style="color: red;">{{ $message }}</p>
+     @enderror
+
+    <button type="submit">Salvar</button>
 </form>
