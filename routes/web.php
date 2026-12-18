@@ -7,6 +7,9 @@ use App\Http\Controllers\ClienteController;
 
 Route::get('/', [OrdemDeServicoController::class, 'index']);
 
-Route::get('/clientes/novo', [ClienteController::class, 'create'])->name('clientes.novo');  
+Route::get('/cliente/novo', [ClienteController::class, 'create'])->name('cliente');
 
-Route::post('/clientes', [ClienteController::class, 'store'])->name('clientes.store');
+Route::post('/cliente', [ClienteController::class, 'store'])->name('cliente.store');
+
+Route::get('/cliente', [ClienteController::class, 'index'])->name('cliente.index');
+

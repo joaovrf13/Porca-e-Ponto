@@ -8,9 +8,17 @@ use Illuminate\Support\Facades\Validator;
 
 class ClienteController extends Controller
 {
+    public function index(){
+        $clientes = Cliente::orderBy('nome')->get();
+
+        return view('cliente.index', ['clientes' => $clientes]);
+    }
+
+
+
     public function create()
     {
-        return view('clientes.create');
+        return view('cliente.create');
     }
 
     public function store(Request $request)
@@ -93,6 +101,7 @@ class ClienteController extends Controller
        
         $cliente->save();
 
-        return redirect('/clientes/novo');
+        return redirect()->route('cliente.index')
+            ->with('sucesso', 'Cliente cadastrado com sucesso');
     }
 }

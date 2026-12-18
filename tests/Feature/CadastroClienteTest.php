@@ -12,7 +12,7 @@ class CadastroClienteTest extends TestCase
 
     public function test_rejeita_cpf_com_segundo_digito_invalido(): void
     {
-        $response = $this->post(route('clientes.store'),   [
+        $response = $this->post(route('cliente.store'),   [
             'nome' => 'João Victor',
             'documento' => '012.345.678-91',
         ]);
@@ -23,7 +23,7 @@ class CadastroClienteTest extends TestCase
 
     public function test_aceita_cpf_valido(): void
     {
-        $response = $this->post(route('clientes.store'),   [
+        $response = $this->post(route('cliente.store'),   [
             'nome' => 'João Victor',
             'documento' => '012.345.678-90',
         ]);
@@ -42,12 +42,12 @@ class CadastroClienteTest extends TestCase
 
     public function test_rejeita_cpf_ja_cadastrado():void
     {
-        $response = $this->post(route('clientes.store'),[
+        $response = $this->post(route('cliente.store'),[
             'nome' => 'Joao Victor',
             'documento' =>'012.345.678-90'
         ]);
 
-         $response = $this->post(route('clientes.store'),[
+         $response = $this->post(route('cliente.store'),[
             'nome' => 'José',
             'documento' =>'01234567890'
         ]);

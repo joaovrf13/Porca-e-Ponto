@@ -32,7 +32,7 @@ php artisan migrate
 php artisan serve
 ```
 
-Com o servidor rodando, abra `http://127.0.0.1:8000/clientes/novo` e experimente o formulário com dados fictícios.
+Com o servidor rodando, abra `http://127.0.0.1:8000/cliente/novo` e experimente o formulário com dados fictícios.
 
 ## Como rodar os testes 
 
